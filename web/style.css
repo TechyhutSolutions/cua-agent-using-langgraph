@@ -1,0 +1,242 @@
+:root {
+  --bg: #fffaf2;
+  --surface: #fffefb;
+  --surface-2: #fff6e9;
+  --text: #241b14;
+  --muted: #6b5b4f;
+  --primary: #d96c22;
+  --primary-2: #f39a4b;
+  --line: #e7d7c8;
+  --bubble-user: #f6dfbe;
+  --bubble-agent: #f3eee7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 10% 10%, #ffe8c9 0, transparent 38%),
+    radial-gradient(circle at 90% 70%, #fbd8b3 0, transparent 40%),
+    var(--bg);
+  display: flex;
+  justify-content: center;
+  padding: 22px;
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: 0.36;
+  z-index: -1;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.bg-shape-a {
+  width: 280px;
+  height: 280px;
+  top: -60px;
+  right: -80px;
+  background: #ffd091;
+}
+
+.bg-shape-b {
+  width: 220px;
+  height: 220px;
+  bottom: -70px;
+  left: -70px;
+  background: #ffbe85;
+  animation-duration: 11s;
+}
+
+.chat-shell {
+  width: min(900px, 100%);
+  height: calc(100vh - 44px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  box-shadow: 0 15px 45px rgba(77, 46, 17, 0.14);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 4px 0 0;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  line-height: 1.15;
+}
+
+.thread-box {
+  min-width: 200px;
+}
+
+.thread-box label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.thread-box input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 10px;
+  background: #fffefc;
+  color: var(--text);
+}
+
+.messages {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: min(78ch, 92%);
+  padding: 11px 13px;
+  border-radius: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  transform: translateY(6px);
+  opacity: 0;
+  animation: reveal 180ms ease-out forwards;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--bubble-user);
+  border: 1px solid #e7c9a3;
+}
+
+.msg.agent {
+  align-self: flex-start;
+  background: var(--bubble-agent);
+  border: 1px solid #ddcec0;
+}
+
+.msg.system {
+  align-self: center;
+  font-size: 13px;
+  color: var(--muted);
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+
+.chat-form {
+  border-top: 1px solid var(--line);
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.62);
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #fffefc;
+  color: var(--text);
+  padding: 10px 12px;
+  min-height: 62px;
+  font: inherit;
+}
+
+.controls {
+  margin-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  background: linear-gradient(120deg, var(--primary), var(--primary-2));
+  color: #fff;
+}
+
+button.ghost {
+  border: 1px solid var(--line);
+  background: #fffefc;
+  color: var(--text);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@keyframes reveal {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0) translateX(0);
+  }
+  to {
+    transform: translateY(15px) translateX(-10px);
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 10px;
+  }
+
+  .chat-shell {
+    height: calc(100vh - 20px);
+    border-radius: 14px;
+  }
+
+  .chat-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .thread-box {
+    width: 100%;
+  }
+}

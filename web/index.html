@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUA Web Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="chat-shell">
+    <header class="chat-header">
+      <div>
+        <p class="kicker">LangGraph + OpenAI</p>
+        <h1>CUA Agent Chatbot</h1>
+      </div>
+      <div class="thread-box">
+        <label for="threadId">Thread</label>
+        <input id="threadId" type="text" value="web-thread" maxlength="80">
+      </div>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <form id="chatForm" class="chat-form">
+      <textarea id="prompt" rows="2" placeholder="Ask the agent to search, read files, run allowed commands, or use browser tools..." required></textarea>
+      <div class="controls">
+        <button type="submit" id="sendBtn">Send</button>
+        <button type="button" id="clearBtn" class="ghost">Clear Chat</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
